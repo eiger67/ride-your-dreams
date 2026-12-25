@@ -3,490 +3,1477 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ride your dreams motorcycle rentals in Lampang, Thailand. City scooters, maxi-scooters and adventure bikes from 125cc to 600cc.">
-<title>Ride your dreams | Motorcycle Rentals Lampang</title>
+<meta name="theme-color" content="#101820">
+<meta name="description" content="Ride your dreams motorcycle rentals in Lampang, Thailand. City scooters, maxi-scooters and adventure motorcycles from 125cc to 600cc.">
+<title>Ride Your Dreams | Motorcycle Rental Thailand</title>
 
 <style>
-:root {
-  --bg:#0b0e12;
-  --surface:#171c23;
-  --surface2:#222934;
-  --orange:#ff781f;
-  --white:#f7f8fa;
-  --muted:#b6bfca;
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+  --orange:#ff6b20;
+  --orange-light:#ff9454;
+  --dark:#101820;
+  --navy:#17232e;
+  --cream:#f5f2ec;
+  --white:#fff;
+  --muted:#aeb9c2;
 }
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
   margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.6;
+  font-family:"DM Sans",Arial,sans-serif;
+  color:var(--dark);
+  background:var(--cream);
 }
-a {color:inherit}
-button,input,select {font:inherit}
-button,a,input,select {outline-offset:3px}
-header {
+h1,h2,h3,h4{
+  font-family:"Barlow Condensed",Impact,sans-serif;
+  text-transform:uppercase;
+  line-height:1.05;
+  margin-top:0;
+}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--orange);
+  outline-offset:3px;
+}
+.container{width:min(1200px,90%);margin:auto}
+.orange{color:var(--orange)}
+.eyebrow{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--orange);
+}
+.btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  padding:15px 25px;
+  border:2px solid var(--orange);
+  background:var(--orange);
+  color:#101820;
+  font-weight:800;
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  border-radius:4px;
+  transition:.2s;
+}
+.btn:hover{background:var(--orange-light);border-color:var(--orange-light)}
+.btn-outline{
+  background:transparent;
+  color:white;
+  border-color:rgba(255,255,255,.7);
+}
+.btn-outline:hover{background:white;color:var(--dark);border-color:white}
+.btn-dark{background:var(--dark);color:white;border-color:var(--dark)}
+.btn-dark:hover{background:#2b3b49;border-color:#2b3b49}
+.section{padding:95px 0}
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  margin-bottom:40px;
+}
+.section-heading h2{
+  font-size:clamp(42px,6vw,72px);
+  margin:10px 0 0;
+}
+.section-heading p{
+  max-width:430px;
+  color:#66727b;
+  line-height:1.8;
+}
+
+/* NAVIGATION */
+.topbar{
+  background:#0c1218;
+  color:#bdc6ce;
+  padding:9px 0;
+  font-size:11px;
+  letter-spacing:1px;
+}
+.topbar-inner{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+}
+.navbar{
+  background:var(--dark);
+  color:white;
+  position:relative;
+  z-index:10;
+}
+.nav-inner{
+  min-height:85px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+}
+.brand{
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  padding:18px 6%;
-  background:#0c1015;
-  flex-wrap:wrap;
+  gap:12px;
 }
-.logo {
+.brand-mark{
+  width:48px;
+  height:48px;
+  border:3px solid var(--orange);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--orange);
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:24px;
+  font-weight:900;
+  transform:skew(-8deg);
+}
+.brand-name{
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:27px;
   font-weight:900;
   letter-spacing:1px;
-  font-size:21px;
+  line-height:.9;
 }
-.logo span,.accent {color:var(--orange)}
-nav {display:flex;flex-wrap:wrap;gap:20px}
-nav a {text-decoration:none;font-size:14px;font-weight:bold}
-nav a:hover {color:var(--orange)}
-.hero {
-  min-height:590px;
+.brand-name small{
+  display:block;
+  font-family:"DM Sans",sans-serif;
+  font-size:9px;
+  letter-spacing:3px;
+  margin-top:8px;
+  color:#aeb8c1;
+}
+.nav-links{
   display:flex;
   align-items:center;
-  padding:90px 7%;
-  background:
-    linear-gradient(90deg,rgba(5,8,12,.96),rgba(5,8,12,.55)),
-    linear-gradient(140deg,#172a32,#35433b 55%,#694a2c);
+  gap:30px;
 }
-.hero-content {max-width:760px}
-.eyebrow {
-  color:var(--orange);
-  text-transform:uppercase;
-  font-weight:bold;
-  letter-spacing:3px;
-  font-size:13px;
-}
-h1 {
-  font-size:clamp(43px,7vw,88px);
-  line-height:1.02;
-  letter-spacing:-2px;
-  margin:18px 0;
-}
-.hero p {
-  max-width:570px;
-  font-size:19px;
-  color:#e0e5ea;
-}
-.actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn {
-  display:inline-block;
-  border:0;
-  border-radius:7px;
-  padding:13px 22px;
-  background:var(--orange);
-  color:#111;
+.nav-links>a:not(.btn){
+  font-size:12px;
   font-weight:800;
-  text-decoration:none;
-  cursor:pointer;
+  text-transform:uppercase;
+  letter-spacing:1px;
 }
-.btn.secondary {
-  color:white;
+.nav-links>a:hover{color:var(--orange)}
+.menu-toggle{
+  display:none;
   background:transparent;
-  border:1px solid #a4aab1;
-}
-.btn:hover {filter:brightness(1.12)}
-section {padding:75px 6%}
-.section-title {font-size:clamp(29px,4vw,43px);margin:0 0 12px}
-.section-subtitle {color:var(--muted);max-width:700px;margin-bottom:35px}
-.categories {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
-}
-.category {
-  padding:35px 25px;
-  border-radius:13px;
-  background:linear-gradient(135deg,#26313c,#171c23);
-  border:1px solid #3b4550;
-}
-.category h3 {font-size:24px;margin:0 0 8px}
-.category p {color:var(--muted)}
-.category .icon {font-size:34px}
-.filters {display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
-.filters button {
-  background:#252c35;
-  border:1px solid #424c57;
   color:white;
-  border-radius:6px;
-  padding:11px 16px;
-  cursor:pointer;
+  border:1px solid #55616b;
+  padding:10px 14px;
 }
-.filters button.active {background:var(--orange);color:#111;border-color:var(--orange)}
-.grid {
+
+/* HERO */
+.hero{
+  min-height:690px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  color:white;
+  overflow:hidden;
+  background:
+    linear-gradient(90deg,rgba(5,12,18,.95) 0%,rgba(5,12,18,.76) 44%,rgba(5,12,18,.22) 100%),
+    url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=2000&q=85')
+    center/cover no-repeat;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:7px;
+  background:linear-gradient(90deg,var(--orange) 0 35%,transparent 35%);
+}
+.hero-content{
+  position:relative;
+  z-index:1;
+  padding:100px 0;
+  max-width:850px;
+}
+.hero-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  color:#ffb48b;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+.hero-tag::before{
+  content:"";
+  width:35px;
+  height:3px;
+  background:var(--orange);
+}
+.hero h1{
+  font-size:clamp(68px,10vw,140px);
+  letter-spacing:-2px;
+  margin:24px 0;
+  line-height:.88;
+}
+.hero p{
+  font-size:17px;
+  color:#d4dce2;
+  line-height:1.9;
+  max-width:550px;
+}
+.hero-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-top:35px;
+}
+.hero-bottom{
+  position:absolute;
+  right:5%;
+  bottom:35px;
+  color:#e6e8e9;
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+/* TRUST STRIP */
+.trust-strip{background:var(--orange)}
+.trust-grid{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(4,1fr);
+}
+.trust-item{
+  padding:23px 15px;
+  text-align:center;
+  border-right:1px solid rgba(0,0,0,.16);
+}
+.trust-item:last-child{border-right:0}
+.trust-item strong{
+  display:block;
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:25px;
+  text-transform:uppercase;
+}
+.trust-item span{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+/* CATEGORIES */
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
   gap:22px;
 }
-.card {
-  background:var(--surface);
-  border:1px solid #343e49;
-  border-radius:13px;
-  overflow:hidden;
-}
-.photo {
-  height:215px;
+.category-card{
+  position:relative;
+  min-height:330px;
   display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  padding:22px;
-  text-align:center;
-  background:linear-gradient(135deg,#273641,#3b474e);
-  color:#e0e6eb;
-}
-.photo .icon {font-size:46px;margin-bottom:8px}
-.photo small {color:#c7d1d9}
-.card-body {padding:23px}
-.card h3 {font-size:22px;margin:0 0 10px}
-.badge {
-  display:inline-block;
-  background:#47301f;
-  color:#ffb785;
-  border-radius:5px;
-  padding:4px 10px;
-  font-weight:bold;
-  font-size:13px;
-}
-.card p {color:var(--muted);min-height:48px}
-.card .btn {width:100%;text-align:center}
-.booking {background:#171d25}
-.booking-layout {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:35px;
-  align-items:start;
-}
-.booking-box {
-  background:#252d38;
-  border:1px solid #46515e;
-  padding:28px;
-  border-radius:12px;
-}
-label {display:block;margin:13px 0 6px;font-weight:bold}
-input,select {
-  width:100%;
-  padding:13px;
-  border-radius:6px;
-  border:1px solid #687382;
-  background:#10151c;
+  align-items:end;
+  overflow:hidden;
   color:white;
+  background:#263743;
+  border-radius:5px;
 }
-.booking-box .btn {margin-top:20px;width:100%}
-.notice {color:var(--muted);font-size:13px}
-.features {
+.category-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  transition:transform .5s;
+}
+.category-card:hover::before{transform:scale(1.07)}
+.cat-city::before{
+  background-image:linear-gradient(0deg,rgba(4,12,19,.95),rgba(4,12,19,.05)),
+  url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=80');
+}
+.cat-maxi::before{
+  background-image:linear-gradient(0deg,rgba(4,12,19,.95),rgba(4,12,19,.05)),
+  url('https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=900&q=80');
+}
+.cat-adventure::before{
+  background-image:linear-gradient(0deg,rgba(4,12,19,.95),rgba(4,12,19,.05)),
+  url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80');
+}
+.category-content{
+  position:relative;
+  padding:30px;
+}
+.category-content span{
+  font-size:11px;
+  font-weight:800;
+  color:var(--orange-light);
+  letter-spacing:2px;
+}
+.category-content h3{
+  font-size:40px;
+  margin:9px 0;
+}
+.category-content p{
+  color:#d1d9df;
+  font-size:13px;
+  line-height:1.7;
+}
+.category-content a{
+  font-size:12px;
+  color:var(--orange-light);
+  font-weight:800;
+  text-transform:uppercase;
+}
+
+/* FLEET */
+.fleet-section{background:#e9e7e2}
+.filter-bar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:35px;
+}
+.filter-btn{
+  border:1px solid #b7bec2;
+  background:transparent;
+  color:var(--dark);
+  padding:12px 21px;
+  font-size:12px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.filter-btn.active,
+.filter-btn:hover{
+  background:var(--dark);
+  color:white;
+  border-color:var(--dark);
+}
+.bike-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;
+  gap:25px;
 }
-.feature {
-  background:var(--surface);
+.bike-card{
+  background:white;
+  border-radius:5px;
+  overflow:hidden;
+  box-shadow:0 8px 28px rgba(0,0,0,.06);
+  transition:transform .2s,box-shadow .2s;
+}
+.bike-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 16px 35px rgba(0,0,0,.12);
+}
+.bike-image{
+  position:relative;
+  height:240px;
+  background:linear-gradient(135deg,#d8dee2,#f1f3f4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+.bike-image img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:12px;
+}
+.image-fallback{
+  text-align:center;
+  color:#52606b;
   padding:25px;
-  border-radius:10px;
 }
-.feature h3 {color:var(--orange)}
-.location {
-  background:linear-gradient(135deg,#1e2b2d,#111820);
-  text-align:center;
+.image-fallback strong{
+  display:block;
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:28px;
 }
-footer {
-  padding:30px 6%;
-  background:#07090c;
-  color:var(--muted);
-  text-align:center;
+.image-fallback span{
+  font-size:12px;
 }
-@media(max-width:900px) {
-  .grid,.categories,.features {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .booking-layout {grid-template-columns:1fr}
+.bike-label{
+  position:absolute;
+  top:15px;
+  left:15px;
+  background:var(--orange);
+  color:#151515;
+  padding:6px 12px;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+  text-transform:uppercase;
 }
-@media(max-width:600px) {
-  header {justify-content:center;text-align:center}
-  nav {justify-content:center}
-  .hero {min-height:510px;padding:70px 6%}
-  .grid,.categories,.features {grid-template-columns:1fr}
-  section {padding:55px 5%}
+.bike-body{padding:25px}
+.bike-body h3{
+  font-size:32px;
+  margin:0 0 8px;
+}
+.bike-description{
+  color:#697681;
+  font-size:13px;
+  line-height:1.8;
+  min-height:65px;
+}
+.bike-specs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:18px 0;
+}
+.spec{
+  background:#f0f2f3;
+  padding:7px 10px;
+  font-size:11px;
+  font-weight:800;
+}
+.bike-bottom{
+  border-top:1px solid #e5e8eb;
+  padding-top:20px;
+}
+.price-label{
+  font-size:11px;
+  color:#74808a;
+  text-transform:uppercase;
+}
+.price-value{
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:24px;
+  font-weight:800;
+  margin:4px 0 15px;
+}
+.bike-bottom .btn{width:100%}
+.fleet-note{
+  margin-top:25px;
+  color:#65717a;
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* ADVENTURE BANNER */
+.adventure-banner{
+  position:relative;
+  min-height:450px;
+  display:flex;
+  align-items:center;
+  color:white;
+  background:
+    linear-gradient(90deg,rgba(9,18,24,.95),rgba(9,18,24,.4)),
+    url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+}
+.adventure-banner h2{
+  font-size:clamp(55px,8vw,100px);
+  margin:20px 0;
+}
+.adventure-banner p{
+  max-width:570px;
+  color:#d6dee3;
+  line-height:1.9;
+}
+
+/* BOOKING */
+.booking-section{
+  background:var(--dark);
+  color:white;
+}
+.booking-layout{
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:65px;
+  align-items:start;
+}
+.booking-copy h2{
+  font-size:clamp(55px,7vw,90px);
+  margin:15px 0 25px;
+}
+.booking-copy p{
+  color:#b9c4cd;
+  line-height:1.9;
+}
+.booking-steps{
+  margin-top:35px;
+}
+.booking-step{
+  display:flex;
+  gap:17px;
+  margin-bottom:22px;
+}
+.step-number{
+  width:38px;
+  height:38px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  background:var(--orange);
+  color:#111;
+  font-weight:900;
+}
+.booking-step strong{display:block}
+.booking-step small{
+  display:block;
+  color:#b9c4cd;
+  margin-top:5px;
+  line-height:1.7;
+}
+.booking-form{
+  background:white;
+  color:var(--dark);
+  padding:40px;
+  border-radius:5px;
+}
+.booking-form h3{
+  font-size:39px;
+  margin-bottom:8px;
+}
+.booking-form>p{
+  color:#697681;
+  font-size:13px;
+  margin-bottom:25px;
+}
+.form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.field{margin-bottom:18px}
+.field label{
+  display:block;
+  font-size:11px;
+  text-transform:uppercase;
+  font-weight:900;
+  letter-spacing:1px;
+  margin-bottom:9px;
+}
+.field input,.field select,.field textarea{
+  width:100%;
+  padding:14px;
+  border:1px solid #cdd4d9;
+  background:#f8f9fa;
+  color:var(--dark);
+  border-radius:3px;
+}
+.field textarea{resize:vertical;min-height:85px}
+.booking-form .btn{width:100%}
+.form-status{
+  margin-top:15px;
+  font-size:13px;
+  color:#52606b;
+  line-height:1.7;
+}
+#preparedMessage{
+  width:100%;
+  margin-top:15px;
+  padding:12px;
+  min-height:170px;
+  border:1px solid #b9c4cd;
+}
+
+/* LOCATIONS */
+.locations-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:25px;
+}
+.location-main{
+  min-height:370px;
+  padding:45px;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:end;
+  background:
+    linear-gradient(0deg,rgba(5,15,20,.95),rgba(5,15,20,.2)),
+    url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80')
+    center/cover;
+}
+.location-main h3{font-size:55px;margin:10px 0}
+.location-main p{color:#d7e0e5;max-width:420px}
+.location-future{
+  padding:45px;
+  background:#e1e6e8;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.location-future h3{font-size:42px}
+.location-future p{color:#66737c;line-height:1.9}
+
+/* FAQ */
+.faq-section{background:white}
+.faq-list{max-width:850px;margin:auto}
+details{
+  border-bottom:1px solid #d7dce0;
+  padding:20px 0;
+}
+summary{
+  cursor:pointer;
+  font-weight:800;
+  font-size:16px;
+}
+details p{
+  color:#66737c;
+  line-height:1.9;
+  font-size:14px;
+}
+
+/* FOOTER */
+footer{
+  background:#0a1117;
+  color:white;
+  padding:65px 0 25px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:40px;
+}
+footer h3{font-size:27px}
+footer p,footer a{
+  color:#aab6bf;
+  font-size:13px;
+  line-height:2;
+}
+footer a:hover{color:var(--orange)}
+.footer-bottom{
+  border-top:1px solid #33404a;
+  margin-top:50px;
+  padding-top:22px;
+  color:#8998a4;
+  font-size:12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .bike-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .booking-layout{gap:30px}
+  .nav-links{gap:15px}
+}
+@media(max-width:760px){
+  .section{padding:65px 0}
+  .topbar-inner{flex-direction:column;text-align:center}
+  .nav-inner{min-height:75px}
+  .menu-toggle{display:block}
+  .nav-links{
+    display:none;
+    position:absolute;
+    left:0;
+    right:0;
+    top:100%;
+    padding:25px 5%;
+    background:var(--dark);
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .nav-links.open{display:flex}
+  .nav-links .btn{text-align:center}
+  .hero{min-height:620px}
+  .hero h1{font-size:clamp(64px,12vw,100px)}
+  .hero-bottom{display:none}
+  .trust-grid{grid-template-columns:repeat(2,1fr)}
+  .category-grid,.booking-layout,.locations-grid,
+  .footer-grid{grid-template-columns:1fr}
+  .section-heading{display:block}
+  .bike-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:550px){
+  .bike-grid{grid-template-columns:1fr}
+  .hero h1{font-size:64px}
+  .hero p{font-size:15px}
+  .hero-buttons .btn{width:100%}
+  .form-row{grid-template-columns:1fr}
+  .booking-form{padding:25px}
+  .category-card{min-height:290px}
+  .location-main,.location-future{padding:30px}
+  .brand-name{font-size:22px}
+  .brand-mark{width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
 }
 </style>
 </head>
 
 <body>
-<header>
-  <div class="logo">RIDE <span>YOUR DREAMS</span> 🏍️</div>
-  <nav>
-    <a href="#fleet">Our Bikes</a>
-    <a href="#booking">Book a Ride</a>
-    <a href="#why">Why Ride With Us</a>
-    <a href="#locations">Locations</a>
-  </nav>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span>🏍 MOTORCYCLE RENTALS · LAMPANG, THAILAND</span>
+    <span>125CC TO 600CC · CITY · TOURING · ADVENTURE</span>
+  </div>
+</div>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="#home" aria-label="Ride Your Dreams home">
+      <div class="brand-mark">R</div>
+      <div class="brand-name">
+        RIDE YOUR<br><span class="orange">DREAMS</span>
+        <small>MOTORCYCLE RENTALS</small>
+      </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+      type="button" aria-expanded="false" aria-controls="navLinks">
+      ☰ MENU
+    </button>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#fleet">Our Bikes</a>
+      <a href="#locations">Locations</a>
+      <a href="#faq">FAQ</a>
+      <a href="#booking" class="btn">Book Your Ride →</a>
+    </nav>
+  </div>
 </header>
 
 <main>
-<div class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">Lampang · Thailand · Motorcycle Adventures</div>
-    <h1>YOUR FREEDOM.<br><span class="accent">YOUR ROAD.</span><br>YOUR THAILAND.</h1>
-    <p>From easy city cruising to unforgettable mountain adventures. Discover your next ride with scooters, maxi-scooters and adventure motorcycles.</p>
-    <div class="actions">
-      <a class="btn" href="#fleet">Explore Our Motorcycles</a>
-      <a class="btn secondary" href="#booking">Request a Booking</a>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag">Discover Northern Thailand</div>
+      <h1>
+        THE ROAD<br>
+        IS <span class="orange">YOURS.</span>
+      </h1>
+      <p>
+        City streets. Mountain roads. Unforgettable journeys.
+        Find your freedom with Ride Your Dreams motorcycle rentals
+        in Lampang, Thailand.
+      </p>
+      <div class="hero-buttons">
+        <a href="#fleet" class="btn">Explore Our Motorcycles →</a>
+        <a href="#booking" class="btn btn-outline">Plan Your Adventure</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bottom">LAMPANG · THAILAND · RIDE YOUR DREAMS</div>
+</section>
+
+<div class="trust-strip">
+  <div class="container trust-grid">
+    <div class="trust-item">
+      <strong>125–600CC</strong>
+      <span>Motorcycle Range</span>
+    </div>
+    <div class="trust-item">
+      <strong>3 STYLES</strong>
+      <span>Find Your Ride</span>
+    </div>
+    <div class="trust-item">
+      <strong>LAMPANG</strong>
+      <span>Our First Location</span>
+    </div>
+    <div class="trust-item">
+      <strong>THAILAND</strong>
+      <span>Our Adventure</span>
     </div>
   </div>
 </div>
 
-<section>
-  <div class="eyebrow">Choose your adventure</div>
-  <h2 class="section-title">One Destination. Endless Possibilities.</h2>
-  <p class="section-subtitle">Whether you're exploring Lampang's streets or heading towards Thailand's scenic mountain roads, find a motorcycle that fits your journey.</p>
-  <div class="categories">
-    <div class="category">
-      <div class="icon">🛵</div>
-      <h3>City Scooters</h3>
-      <p>Easy, practical and comfortable for everyday travel.</p>
-      <a href="#fleet">Explore scooters →</a>
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">Find your freedom</div>
+        <h2>CHOOSE YOUR <span class="orange">RIDE.</span></h2>
+      </div>
+      <p>
+        From effortless city travel to scenic mountain adventures.
+        Different roads deserve different motorcycles.
+      </p>
     </div>
-    <div class="category">
-      <div class="icon">🏍️</div>
-      <h3>Maxi-Scooters</h3>
-      <p>More comfort and power for longer journeys.</p>
-      <a href="#fleet">Explore maxi-scooters →</a>
-    </div>
-    <div class="category">
-      <div class="icon">⛰️</div>
-      <h3>Adventure Bikes</h3>
-      <p>Explore scenic routes with lightweight dual-sport motorcycles.</p>
-      <a href="#fleet">Explore adventure bikes →</a>
+
+    <div class="category-grid">
+      <article class="category-card cat-city">
+        <div class="category-content">
+          <span>01 / EVERYDAY FREEDOM</span>
+          <h3>CITY SCOOTERS</h3>
+          <p>Light, agile and practical for discovering Lampang.</p>
+          <a href="#fleet" data-category-link="city">Explore City Scooters →</a>
+        </div>
+      </article>
+
+      <article class="category-card cat-maxi">
+        <div class="category-content">
+          <span>02 / EXTRA COMFORT</span>
+          <h3>MAXI-SCOOTERS</h3>
+          <p>More comfort and performance for longer journeys.</p>
+          <a href="#fleet" data-category-link="maxi">Explore Maxi-Scooters →</a>
+        </div>
+      </article>
+
+      <article class="category-card cat-adventure">
+        <div class="category-content">
+          <span>03 / BEYOND THE CITY</span>
+          <h3>ADVENTURE BIKES</h3>
+          <p>Dual-sport motorcycles for riders seeking new horizons.</p>
+          <a href="#fleet" data-category-link="adventure">Explore Adventure Bikes →</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="fleet">
-  <div class="eyebrow">The motorcycles</div>
-  <h2 class="section-title">Find Your Perfect Ride</h2>
-  <p class="section-subtitle">Our proposed motorcycle selection. Exact models, rental availability and prices will be confirmed before reservations are accepted.</p>
-  <div class="filters" id="filters">
-    <button class="active" data-filter="all">All Motorcycles</button>
-    <button data-filter="city">City Scooters</button>
-    <button data-filter="maxi">Maxi-Scooters</button>
-    <button data-filter="adventure">Adventure Bikes</button>
+<section class="section fleet-section" id="fleet">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">The collection</div>
+        <h2>FIND YOUR <span class="orange">MACHINE.</span></h2>
+      </div>
+      <p>
+        Explore our proposed range of city scooters, maxi-scooters
+        and adventure motorcycles.
+      </p>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all" type="button">All Bikes</button>
+      <button class="filter-btn" data-filter="city" type="button">City Scooters</button>
+      <button class="filter-btn" data-filter="maxi" type="button">Maxi-Scooters</button>
+      <button class="filter-btn" data-filter="adventure" type="button">Adventure Bikes</button>
+    </div>
+
+    <div class="bike-grid" id="bikeGrid" aria-live="polite"></div>
+
+    <p class="fleet-note">
+      Motorcycle models are examples of the intended rental range.
+      Inventory, model years, photographs, prices and availability
+      must be confirmed before accepting reservations.
+      Image placeholders are displayed where exact-model photographs
+      have not yet been uploaded.
+    </p>
   </div>
-  <div class="grid" id="bikeGrid"></div>
 </section>
 
-<section class="booking" id="booking">
-  <div class="booking-layout">
-    <div>
-      <div class="eyebrow">Start your journey</div>
-      <h2 class="section-title">Your Next Adventure Starts Here.</h2>
-      <p>Choose your preferred motorcycle and travel dates. We'll prepare a WhatsApp enquiry you can send to request availability and rental prices.</p>
-      <p>Daily, weekly and monthly rentals can be discussed directly.</p>
-      <p class="notice">Submitting an enquiry does not confirm a reservation. A valid motorcycle licence and applicable rental conditions are required.</p>
+<section class="adventure-banner">
+  <div class="container">
+    <div class="eyebrow">Northern Thailand awaits</div>
+    <h2>LESS ROUTINE.<br><span class="orange">MORE ADVENTURE.</span></h2>
+    <p>
+      Explore Lampang's charming streets, beautiful countryside
+      and scenic northern routes. Your journey starts with
+      choosing the right motorcycle.
+    </p>
+    <a href="#booking" class="btn">Start Your Journey →</a>
+  </div>
+</section>
+
+<section class="section booking-section" id="booking">
+  <div class="container booking-layout">
+
+    <div class="booking-copy">
+      <div class="eyebrow">Your next adventure</div>
+      <h2>READY TO<br><span class="orange">RIDE?</span></h2>
+      <p>
+        Choose a motorcycle, select your dates and send us a
+        rental enquiry. We can discuss daily, weekly and
+        monthly rental options.
+      </p>
+
+      <div class="booking-steps">
+        <div class="booking-step">
+          <div class="step-number">01</div>
+          <div>
+            <strong>CHOOSE YOUR MOTORCYCLE</strong>
+            <small>Find a scooter or adventure bike that suits your journey.</small>
+          </div>
+        </div>
+        <div class="booking-step">
+          <div class="step-number">02</div>
+          <div>
+            <strong>SELECT YOUR DATES</strong>
+            <small>Tell us when you want to collect and return your motorcycle.</small>
+          </div>
+        </div>
+        <div class="booking-step">
+          <div class="step-number">03</div>
+          <div>
+            <strong>REQUEST AVAILABILITY</strong>
+            <small>Send your enquiry and confirm the rental details before travelling.</small>
+          </div>
+        </div>
+      </div>
     </div>
-    <form class="booking-box" id="bookingForm">
-      <label for="bikeSelect">Choose your motorcycle</label>
-      <select id="bikeSelect" required></select>
 
-      <label for="pickup">Pickup date</label>
-      <input type="date" id="pickup" required>
+    <form class="booking-form" id="bookingForm">
+      <h3>BOOK YOUR ADVENTURE</h3>
+      <p>Complete the form to prepare your rental enquiry.</p>
 
-      <label for="returnDate">Return date</label>
-      <input type="date" id="returnDate" required>
+      <div class="field">
+        <label for="bikeSelect">Motorcycle</label>
+        <select id="bikeSelect" required></select>
+      </div>
 
-      <label for="rentalType">Rental period</label>
-      <select id="rentalType">
-        <option>Daily</option>
-        <option>Weekly</option>
-        <option>Monthly</option>
-      </select>
+      <div class="form-row">
+        <div class="field">
+          <label for="pickupDate">Pickup Date</label>
+          <input type="date" id="pickupDate" required>
+        </div>
+        <div class="field">
+          <label for="returnDate">Return Date</label>
+          <input type="date" id="returnDate" required>
+        </div>
+      </div>
 
-      <label for="customerName">Your name</label>
-      <input id="customerName" maxlength="80" placeholder="Your name" required>
+      <div class="field">
+        <label for="rentalPeriod">Rental Option</label>
+        <select id="rentalPeriod">
+          <option value="Daily">Daily Rental</option>
+          <option value="Weekly">Weekly Rental</option>
+          <option value="Monthly">Monthly Rental</option>
+        </select>
+      </div>
 
-      <button class="btn" type="submit">Prepare Booking Enquiry</button>
-      <p class="notice" id="formMessage" aria-live="polite">A WhatsApp number must be configured before direct messaging is available.</p>
+      <div class="form-row">
+        <div class="field">
+          <label for="customerName">Your Name</label>
+          <input type="text" id="customerName" maxlength="100"
+            placeholder="Full name" required>
+        </div>
+        <div class="field">
+          <label for="customerEmail">Email Address</label>
+          <input type="email" id="customerEmail" maxlength="150"
+            placeholder="you@example.com" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="customerMessage">Additional Requests</label>
+        <textarea id="customerMessage" maxlength="1000"
+          placeholder="Questions about your journey, equipment or rental conditions"></textarea>
+      </div>
+
+      <button type="submit" class="btn">Prepare Rental Enquiry →</button>
+
+      <div id="formStatus" class="form-status" role="status" aria-live="polite">
+        An enquiry is not a confirmed reservation.
+      </div>
+
+      <textarea id="preparedMessage" readonly hidden
+        aria-label="Prepared booking message"></textarea>
+      <button type="button" id="copyMessage" class="btn btn-dark"
+        style="display:none;margin-top:12px" >
+        Copy Enquiry
+      </button>
     </form>
   </div>
 </section>
 
-<section id="why">
-  <div class="eyebrow">Explore more</div>
-  <h2 class="section-title">Ride Beyond the Ordinary</h2>
-  <div class="features">
-    <div class="feature">
-      <h3>🏙️ City Freedom</h3>
-      <p>Discover Lampang's temples, markets and local attractions at your own pace.</p>
+<section class="section" id="locations">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">Our destinations</div>
+        <h2>START IN <span class="orange">LAMPANG.</span></h2>
+      </div>
+      <p>
+        One location to begin. A vision to grow across Thailand.
+      </p>
     </div>
-    <div class="feature">
-      <h3>⛰️ Mountain Adventures</h3>
-      <p>Explore scenic northern Thailand routes with a motorcycle suited to your experience and route conditions.</p>
-    </div>
-    <div class="feature">
-      <h3>🌏 Growing Across Thailand</h3>
-      <p>Lampang is our starting point. Our vision is to bring Ride your dreams to more destinations.</p>
+
+    <div class="locations-grid">
+      <div class="location-main">
+        <div class="eyebrow">Our first location</div>
+        <h3>LAMPANG, THAILAND</h3>
+        <p>
+          Discover Northern Thailand from Lampang,
+          a destination known for its culture and surrounding landscapes.
+        </p>
+        <a class="btn" target="_blank" rel="noopener noreferrer"
+          href="https://www.google.com/maps/search/?api=1&query=Lampang+Thailand">
+          Explore Lampang on Maps →
+        </a>
+      </div>
+
+      <div class="location-future">
+        <div class="eyebrow">The future</div>
+        <h3>MORE ROADS.<br>MORE DESTINATIONS.</h3>
+        <p>
+          Ride Your Dreams is designed to grow into a
+          motorcycle rental network across Thailand.
+          Additional branches will be announced when available.
+        </p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="location" id="locations">
-  <div class="eyebrow">Our first destination</div>
-  <h2 class="section-title">Discover Lampang, Thailand</h2>
-  <p>Start your journey in one of Northern Thailand's most charming destinations.</p>
-  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Lampang+Thailand" target="_blank" rel="noopener noreferrer">Explore Lampang on Google Maps</a>
-  <p class="notice">Exact shop address to be added.</p>
+<section class="section faq-section" id="faq">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">Good to know</div>
+        <h2>FREQUENTLY ASKED <span class="orange">QUESTIONS.</span></h2>
+      </div>
+    </div>
+
+    <div class="faq-list">
+      <details>
+        <summary>What motorcycles can I enquire about?</summary>
+        <p>
+          Our proposed range includes city scooters, maxi-scooters
+          and dual-sport adventure motorcycles between 125cc and 600cc.
+          Please confirm current availability before making travel plans.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can I rent a motorcycle for a week or month?</summary>
+        <p>
+          You can request daily, weekly or monthly rental terms.
+          Availability and prices must be confirmed directly.
+        </p>
+      </details>
+
+      <details>
+        <summary>What licence do I need?</summary>
+        <p>
+          You must hold a valid motorcycle licence appropriate for
+          the motorcycle you intend to ride and meet applicable
+          Thai legal requirements. International visitors should
+          check whether they need an International Driving Permit
+          with the relevant motorcycle entitlement.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can I take an adventure motorcycle off-road?</summary>
+        <p>
+          Off-road use is not automatically permitted. Approved routes,
+          rental restrictions, insurance coverage and rider requirements
+          must be confirmed before your trip.
+        </p>
+      </details>
+
+      <details>
+        <summary>Where is Ride Your Dreams located?</summary>
+        <p>
+          Lampang, Thailand, is our first planned rental location.
+          The exact shop address and opening hours will be published
+          when confirmed.
+        </p>
+      </details>
+
+      <details>
+        <summary>Does submitting the form reserve a motorcycle?</summary>
+        <p>
+          No. The form prepares an enquiry. A reservation is only
+          confirmed after the business has agreed to the rental details.
+        </p>
+      </details>
+    </div>
+  </div>
 </section>
+
 </main>
 
 <footer>
-  <strong>RIDE YOUR DREAMS</strong><br>
-  Motorcycle Rentals · Lampang, Thailand<br>
-  © <span id="year"></span> Ride your dreams. All rights reserved.
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>RIDE <span class="orange">YOUR DREAMS.</span></h3>
+        <p>
+          Your freedom. Your road. Your Thailand.<br>
+          Motorcycle rental enquiries in Lampang.
+        </p>
+      </div>
+
+      <div>
+        <h3>EXPLORE</h3>
+        <p>
+          <a href="#fleet">Our Motorcycles</a><br>
+          <a href="#categories">Categories</a><br>
+          <a href="#booking">Booking Enquiry</a><br>
+          <a href="#locations">Locations</a>
+        </p>
+      </div>
+
+      <div>
+        <h3>OUR LOCATION</h3>
+        <p>
+          Lampang, Thailand<br>
+          Additional locations planned<br>
+          Contact details to be confirmed
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year"></span> Ride Your Dreams.
+      All rights reserved. | Lampang, Thailand
+    </div>
+  </div>
 </footer>
 
 <script>
-const bikes = [
-  {name:"Honda Click 125",cc:"125cc",category:"city",description:"Lightweight automatic scooter for convenient city travel."},
-  {name:"Honda PCX 160",cc:"157cc",category:"city",description:"Comfortable automatic scooter for city riding."},
-  {name:"Yamaha NMAX 155",cc:"155cc",category:"city",description:"Sporty automatic scooter for urban journeys."},
-  {name:"Honda ADV 160",cc:"157cc",category:"maxi",description:"Adventure-styled scooter with practical everyday comfort."},
-  {name:"Honda Forza 350",cc:"330cc",category:"maxi",description:"Premium maxi-scooter for comfortable longer rides."},
-  {name:"Yamaha XMAX 300",cc:"292cc",category:"maxi",description:"Touring-oriented maxi-scooter with generous comfort."},
-  {name:"Honda CRF150L",cc:"149cc",category:"adventure",description:"Lightweight dual-sport motorcycle for experienced riders."},
-  {name:"Honda CRF300L",cc:"286cc",category:"adventure",description:"Versatile dual-sport motorcycle for mixed riding conditions."},
-  {name:"Honda CRF300 Rally",cc:"286cc",category:"adventure",description:"Adventure-oriented dual-sport motorcycle with rally styling."}
+"use strict";
+
+/*
+  BUSINESS CONFIGURATION
+
+  Enter your real WhatsApp number below to enable
+  direct WhatsApp booking enquiries.
+
+  Use international format without + or leading zero.
+  Example format for Thailand: 668XXXXXXXX
+
+  Leave blank until your actual business number is available.
+*/
+const BUSINESS_WHATSAPP = "";
+
+/*
+  MOTORCYCLE INVENTORY
+
+  Image paths are deliberately tied to exact motorcycle models.
+  Upload properly licensed photographs to the images folder.
+
+  Example:
+  images/honda-click-125.jpg
+
+  If an image is missing, the website displays a labeled
+  placeholder rather than an incorrect motorcycle.
+*/
+const motorcycles = [
+  {
+    id:"click125",
+    name:"Honda Click 125",
+    cc:125,
+    category:"city",
+    categoryName:"City Scooter",
+    transmission:"Automatic",
+    description:"Lightweight, practical and easy to handle for everyday city travel.",
+    image:"images/honda-click-125.jpg"
+  },
+  {
+    id:"pcx160",
+    name:"Honda PCX 160",
+    cc:157,
+    category:"city",
+    categoryName:"City Scooter",
+    transmission:"Automatic",
+    description:"Comfortable urban scooter with smooth handling and everyday practicality.",
+    image:"images/honda-pcx-160.jpg"
+  },
+  {
+    id:"nmax155",
+    name:"Yamaha NMAX 155",
+    cc:155,
+    category:"city",
+    categoryName:"City Scooter",
+    transmission:"Automatic",
+    description:"Sporty scooter combining comfort and convenience for urban exploration.",
+    image:"images/yamaha-nmax-155.jpg"
+  },
+  {
+    id:"adv160",
+    name:"Honda ADV 160",
+    cc:157,
+    category:"maxi",
+    categoryName:"Adventure Scooter",
+    transmission:"Automatic",
+    description:"Adventure-inspired scooter with a comfortable upright riding position.",
+    image:"images/honda-adv-160.jpg"
+  },
+  {
+    id:"forza350",
+    name:"Honda Forza 350",
+    cc:330,
+    category:"maxi",
+    categoryName:"Maxi-Scooter",
+    transmission:"Automatic",
+    description:"Premium maxi-scooter offering additional comfort for longer journeys.",
+    image:"images/honda-forza-350.jpg"
+  },
+  {
+    id:"xmax300",
+    name:"Yamaha XMAX 300",
+    cc:292,
+    category:"maxi",
+    categoryName:"Maxi-Scooter",
+    transmission:"Automatic",
+    description:"Touring-oriented maxi-scooter designed for comfortable road travel.",
+    image:"images/yamaha-xmax-300.jpg"
+  },
+  {
+    id:"crf150l",
+    name:"Honda CRF150L",
+    cc:149,
+    category:"adventure",
+    categoryName:"Dual-Sport",
+    transmission:"Manual",
+    description:"Lightweight dual-sport motorcycle for riders seeking versatile handling.",
+    image:"images/honda-crf150l.jpg"
+  },
+  {
+    id:"crf300l",
+    name:"Honda CRF300L",
+    cc:286,
+    category:"adventure",
+    categoryName:"Dual-Sport",
+    transmission:"Manual",
+    description:"Versatile dual-sport motorcycle suited to a range of permitted riding routes.",
+    image:"images/honda-crf300l.jpg"
+  },
+  {
+    id:"crf300rally",
+    name:"Honda CRF300 Rally",
+    cc:286,
+    category:"adventure",
+    categoryName:"Adventure",
+    transmission:"Manual",
+    description:"Rally-inspired dual-sport motorcycle for adventurous road journeys.",
+    image:"images/honda-crf300-rally.jpg"
+  }
 ];
 
-// Replace this with your business WhatsApp number in international format.
-// Example format: 66812345678 (example only, not a real contact).
-const whatsappNumber = "";
-
-const grid = document.getElementById("bikeGrid");
+const bikeGrid = document.getElementById("bikeGrid");
 const bikeSelect = document.getElementById("bikeSelect");
-const filters = document.getElementById("filters");
+const filterBar = document.getElementById("filterBar");
+const bookingForm = document.getElementById("bookingForm");
+const formStatus = document.getElementById("formStatus");
+const preparedMessage = document.getElementById("preparedMessage");
+const copyMessage = document.getElementById("copyMessage");
 
-function renderBikes(category="all") {
-  grid.innerHTML = "";
-  bikes.filter(b => category==="all" || b.category===category).forEach(b => {
-    const card=document.createElement("article");
-    card.className="card";
+function createElement(tag,className,text){
+  const element=document.createElement(tag);
+  if(className) element.className=className;
+  if(text!==undefined) element.textContent=text;
+  return element;
+}
 
-    const photo=document.createElement("div");
-    photo.className="photo";
-    const icon=document.createElement("div");
-    icon.className="icon";
-    icon.textContent=b.category==="city"?"🛵":"🏍️";
-    const label=document.createElement("strong");
-    label.textContent=b.name;
-    const note=document.createElement("small");
-    note.textContent="Verified model photo coming soon";
-    photo.append(icon,label,note);
+function renderMotorcycles(category="all"){
+  bikeGrid.replaceChildren();
 
-    const body=document.createElement("div");
-    body.className="card-body";
-    const title=document.createElement("h3");
-    title.textContent=b.name;
-    const badge=document.createElement("span");
-    badge.className="badge";
-    badge.textContent=b.cc;
-    const desc=document.createElement("p");
-    desc.textContent=b.description;
-    const price=document.createElement("p");
-    price.textContent="Rental price: On request";
-    const button=document.createElement("button");
-    button.type="button";
-    button.className="btn";
-    button.textContent="Enquire About This Bike";
-    button.addEventListener("click",()=>{
-      bikeSelect.value=b.name;
-      document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+  const filtered=motorcycles.filter(bike=>
+    category==="all" || bike.category===category
+  );
+
+  filtered.forEach(bike=>{
+    const card=createElement("article","bike-card");
+
+    const imageArea=createElement("div","bike-image");
+
+    const image=document.createElement("img");
+    image.src=bike.image;
+    image.alt=bike.name;
+    image.loading="lazy";
+
+    const fallback=createElement("div","image-fallback");
+    fallback.hidden=true;
+
+    const fallbackTitle=createElement("strong","",bike.name);
+    const fallbackNote=createElement(
+      "span","",
+      "Exact-model photograph coming soon"
+    );
+    fallback.append(fallbackTitle,fallbackNote);
+
+    image.addEventListener("error",()=>{
+      image.hidden=true;
+      fallback.hidden=false;
     });
-    body.append(title,badge,desc,price,button);
-    card.append(photo,body);
-    grid.append(card);
+
+    const label=createElement("span","bike-label",bike.categoryName);
+    imageArea.append(image,fallback,label);
+
+    const body=createElement("div","bike-body");
+    const title=createElement("h3","",bike.name);
+    const description=createElement("p","bike-description",bike.description);
+
+    const specs=createElement("div","bike-specs");
+    specs.append(
+      createElement("span","spec",bike.cc+" CC"),
+      createElement("span","spec",bike.transmission),
+      createElement("span","spec",bike.categoryName)
+    );
+
+    const bottom=createElement("div","bike-bottom");
+    const priceLabel=createElement("div","price-label","Rental price");
+    const priceValue=createElement("div","price-value","ON REQUEST");
+
+    const button=createElement("button","btn","ENQUIRE ABOUT THIS BIKE →");
+    button.type="button";
+    button.addEventListener("click",()=>{
+      bikeSelect.value=bike.id;
+      document.getElementById("booking").scrollIntoView({
+        behavior:"smooth"
+      });
+    });
+
+    bottom.append(priceLabel,priceValue,button);
+    body.append(title,description,specs,bottom);
+    card.append(imageArea,body);
+    bikeGrid.append(card);
   });
 }
 
-bikes.forEach(b=>{
+function setCategory(category){
+  filterBar.querySelectorAll("button").forEach(button=>{
+    const active=button.dataset.filter===category;
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-pressed",String(active));
+  });
+  renderMotorcycles(category);
+}
+
+filterBar.addEventListener("click",event=>{
+  const button=event.target.closest("button[data-filter]");
+  if(!button)return;
+  setCategory(button.dataset.filter);
+});
+
+document.querySelectorAll("[data-category-link]").forEach(link=>{
+  link.addEventListener("click",()=>{
+    setCategory(link.dataset.categoryLink);
+  });
+});
+
+motorcycles.forEach(bike=>{
   const option=document.createElement("option");
-  option.value=b.name;
-  option.textContent=b.name+" ("+b.cc+")";
+  option.value=bike.id;
+  option.textContent=bike.name+" ("+bike.cc+"cc)";
   bikeSelect.append(option);
 });
 
-filters.addEventListener("click",e=>{
-  const button=e.target.closest("button[data-filter]");
-  if(!button)return;
-  filters.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  renderBikes(button.dataset.filter);
-});
-
-function localDateString(date) {
+function formatLocalDate(date){
   const year=date.getFullYear();
   const month=String(date.getMonth()+1).padStart(2,"0");
   const day=String(date.getDate()).padStart(2,"0");
   return `${year}-${month}-${day}`;
 }
 
-const pickup=document.getElementById("pickup");
+const pickupDate=document.getElementById("pickupDate");
 const returnDate=document.getElementById("returnDate");
-const today=localDateString(new Date());
-pickup.min=today;
-returnDate.min=today;
 
-pickup.addEventListener("change",()=>{
-  returnDate.min=pickup.value || today;
-  if(returnDate.value && returnDate.value<pickup.value) {
-    returnDate.value=pickup.value;
+function updateDateLimits(){
+  const today=formatLocalDate(new Date());
+  pickupDate.min=today;
+  returnDate.min=pickupDate.value>today?pickupDate.value:today;
+}
+
+updateDateLimits();
+
+pickupDate.addEventListener("change",()=>{
+  updateDateLimits();
+  if(returnDate.value && returnDate.value<returnDate.min){
+    returnDate.value=returnDate.min;
   }
 });
 
-document.getElementById("bookingForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const messageBox=document.getElementById("formMessage");
+bookingForm.addEventListener("submit",event=>{
+  event.preventDefault();
+
+  updateDateLimits();
+
+  const today=formatLocalDate(new Date());
   const name=document.getElementById("customerName").value.trim();
+  const email=document.getElementById("customerEmail").value.trim();
+  const notes=document.getElementById("customerMessage").value.trim();
+  const rentalPeriod=document.getElementById("rentalPeriod").value;
 
-  if(!name || !pickup.value || !returnDate.value ||
-     pickup.value<localDateString(new Date()) ||
-     returnDate.value<pickup.value) {
-    messageBox.textContent="Please enter your name and valid rental dates.";
+  const bike=motorcycles.find(item=>item.id===bikeSelect.value);
+
+  if(!bike || !name || !email || !bookingForm.checkValidity()){
+    formStatus.textContent="Please complete all required fields.";
+    bookingForm.reportValidity();
     return;
   }
 
-  const message=`Hello Ride your dreams!
-My name is ${name}.
-I would like to enquire about:
-Motorcycle: ${bikeSelect.value}
-Pickup: ${pickup.value}
-Return: ${returnDate.value}
-Rental type: ${document.getElementById("rentalType").value}
-Please confirm availability, rental price and conditions.`;
-
-  if(!/^[1-9][0-9]{7,14}$/.test(whatsappNumber)) {
-    messageBox.textContent="Booking details prepared below. WhatsApp contact is not configured yet.";
-    let output=document.getElementById("bookingText");
-    if(!output) {
-      output=document.createElement("textarea");
-      output.id="bookingText";
-      output.readOnly=true;
-      output.rows=8;
-      output.setAttribute("aria-label","Booking enquiry text");
-      messageBox.after(output);
-    }
-    output.value=message;
+  if(pickupDate.value<today || returnDate.value<pickupDate.value){
+    formStatus.textContent="Please select valid pickup and return dates.";
     return;
   }
 
-  const url="https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message);
-  window.open(url,"_blank","noopener,noreferrer");
-  messageBox.textContent="WhatsApp opened with your booking enquiry. Send the message to complete your enquiry.";
+  const message=[
+    "Hello Ride Your Dreams!",
+    "",
+    "I would like to enquire about a motorcycle rental.",
+    "",
+    "Name: "+name,
+    "Email: "+email,
+    "Motorcycle: "+bike.name,
+    "Engine: "+bike.cc+"cc",
+    "Pickup: "+pickupDate.value,
+    "Return: "+returnDate.value,
+    "Rental option: "+rentalPeriod,
+    "",
+    "Additional requests:",
+    notes || "None",
+    "",
+    "Please confirm availability, rental prices and conditions.",
+    "Thank you!"
+  ].join("\n");
+
+  preparedMessage.value=message;
+
+  const validWhatsApp=/^[1-9][0-9]{7,14}$/.test(BUSINESS_WHATSAPP);
+
+  if(validWhatsApp){
+    const url="https://wa.me/"+BUSINESS_WHATSAPP+
+      "?text="+encodeURIComponent(message);
+
+    const opened=window.open(url,"_blank","noopener,noreferrer");
+
+    formStatus.textContent=opened
+      ? "WhatsApp has opened. Please send the message to complete your enquiry."
+      : "Your enquiry is ready. Copy it below if WhatsApp did not open.";
+
+    preparedMessage.hidden=false;
+    copyMessage.style.display="inline-flex";
+  }else{
+    formStatus.textContent=
+      "Your enquiry is prepared below. Copy it and send it to the rental shop. Direct WhatsApp booking will be available once the business number is configured.";
+
+    preparedMessage.hidden=false;
+    copyMessage.style.display="inline-flex";
+  }
+});
+
+copyMessage.addEventListener("click",async()=>{
+  try{
+    await navigator.clipboard.writeText(preparedMessage.value);
+    formStatus.textContent="Enquiry copied to clipboard.";
+  }catch(error){
+    preparedMessage.focus();
+    preparedMessage.select();
+    formStatus.textContent=
+      "Select and copy the enquiry text using your browser.";
+  }
+});
+
+const menuToggle=document.getElementById("menuToggle");
+const navLinks=document.getElementById("navLinks");
+
+menuToggle.addEventListener("click",()=>{
+  const isOpen=navLinks.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded",String(isOpen));
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded","false");
+  });
 });
 
 document.getElementById("year").textContent=new Date().getFullYear();
-renderBikes();
+
+setCategory("all");
 </script>
+
 </body>
 </html>
